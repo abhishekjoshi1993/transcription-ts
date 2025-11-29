@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Transcription Tester</title>
+</head>
+<body>
+  <h2>Transcription Tester</h2>
+  <div>
+    <input id="audioUrl" placeholder="https://example.com/sample.mp3" style="width:400px" />
+    <button id="mock">Mock Transcribe</button>
+    <button id="azure">Azure Transcribe</button>
+  </div>
+  <pre id="out"></pre>
+
+  <script>
+    async function call(path) {
+      const url = '/api/' + path;
+      const audioUrl = document.getElementById('audioUrl').value;
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audioUrl }) });
+      const data = await res.json();
+      document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+    }
+    document.getElementById('mock').onclick = () => call('transcription');
+    document.getElementById('azure').onclick = () => call('azure-transcription');
+  </script>
+</body>
+</html>
